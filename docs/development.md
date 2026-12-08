@@ -22,7 +22,7 @@ The first Rust build compiles the Tauri host and the three policy crates.
 
 | Path                           | Responsibility                                                           |
 | ------------------------------ | ------------------------------------------------------------------------ |
-| `apps/desktop/src`             | React renderer: legacy shell/pages, 27 tools, theme                      |
+| `apps/desktop/src`             | React renderer: legacy shell/pages, 28 tools, theme                      |
 | `apps/desktop/src-tauri`       | Rust host: commands, plugin protocol, sockets, SSH, MQTT, certs, updater |
 | `crates/devdeck-contract`   | Manifest, permissions, registry model, errors                            |
 | `crates/devdeck-capability` | Capability broker, allowlists, path sandbox                              |

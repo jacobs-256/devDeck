@@ -75,6 +75,7 @@ const TOOL_ICONS: Record<string, ReactNode> = {
   'html-editor': <VscCode />,
   'js-formatter': <VscCode />,
   'string-encrypt': <VscLock />,
+  'file-hash': <VscFile />,
   'tcp-ping': <VscTerminal />,
   'websocket-tester': <VscTerminal />,
   mqtt: <VscBroadcast />,

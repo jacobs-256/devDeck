@@ -72,7 +72,6 @@ export async function mqttConnect(params: unknown): Promise<void> {
   const msg = String(res?.error?.message ?? 'MQTT connect failed');
   const id = isRecord(params) && typeof params.id === 'string' ? params.id : 'default';
   emit('mqtt.error', { id, message: msg });
-  emit('mqtt.close', { id });
 }
 
 export async function mqttDisconnect(id: string): Promise<void> {
@@ -112,11 +111,12 @@ export async function openFileBase64(
   if (!api?.openFile) return null;
   const res = await api.openFile(filters, 'base64');
   if (!res) return null;
-  const name =
-    String(res.filePath ?? '')
-      .split(/[\\/]/)
-      .pop() ?? '';
-  return { name, contentB64: String(res.content ?? '') };
+
+  // The desktop bridge historically returned `filePath`, while the browser
+  // compatibility bridge and newer hosts may expose `path` or `name`.
+  const pathOrName = String(res.filePath ?? res.path ?? res.name ?? '');
+  const name = pathOrName.split(/[\\/]/).pop() || pathOrName;
+  return { name, contentB64: String(res.content ?? res.contentB64 ?? '') };
 }
 
 export function bindSdkEvents(): void {

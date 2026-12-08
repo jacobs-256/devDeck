@@ -3,7 +3,7 @@
 This file is the mandatory front-end and product-UI standard for DevDeck. It is
 intentionally plain text and English-only so every agent/runtime can discover
 and follow it. Read it before adding or changing any user-facing screen,
-component, or plugin theme. The project is a local-first developer toolbox (27 built-in tools, a
+component, or plugin theme. The project is a local-first developer toolbox (28 built-in tools, a
 plugin marketplace, English + Simplified Chinese, light + dark themes) built
 with Tauri 2, React, TypeScript, and Rust.
 

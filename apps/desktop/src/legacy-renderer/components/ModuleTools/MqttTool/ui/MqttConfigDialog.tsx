@@ -46,17 +46,16 @@ export default function MqttConfigDialog({ config, groups = [], onSave, onClose 
   const regenClientId = () => set('clientId', `devdeck_${Math.random().toString(16).slice(2, 10)}`);
 
   const handleFileSelect = async (field: 'caFile' | 'clientCert' | 'clientKey') => {
-    const it = await openFileBase64([
-      { name: 'Certificates', extensions: ['pem', 'crt', 'key', 'cer', 'ca', '*'] },
-    ]);
-    if (!it) return;
-    if (field === 'caFile') set('caFile', it.name);
-    if (field === 'clientCert') set('clientCert', it.name);
-    if (field === 'clientKey') set('clientKey', it.name);
     try {
-      if (field === 'caFile') set('caDataB64', it.contentB64);
-      if (field === 'clientCert') set('clientCertDataB64', it.contentB64);
-      if (field === 'clientKey') set('clientKeyDataB64', it.contentB64);
+      const it = await openFileBase64([
+        { name: 'Certificates', extensions: ['pem', 'crt', 'key', 'cer', 'ca', '*'] },
+      ]);
+      if (!it) return;
+
+      const dataField =
+        field === 'caFile' ? 'caDataB64' : field === 'clientCert' ? 'clientCertDataB64' : 'clientKeyDataB64';
+      setForm((prev) => ({ ...prev, [field]: it.name, [dataField]: it.contentB64 }));
+      setError('');
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : String(e));
     }

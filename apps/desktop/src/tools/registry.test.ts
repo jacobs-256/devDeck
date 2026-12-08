@@ -37,5 +37,7 @@ describe('tool registry', () => {
     ];
     expect(filterTools('路由追踪', translated).map((tool) => tool.id)).toEqual(['tracert']);
     expect(filterTools('二维码', translated).map((tool) => tool.id)).toEqual(['wifi-qr', 'qr-code']);
+    expect(filterTools('hmac').map((tool) => tool.id)).toEqual(['file-hash']);
+    expect(filterTools('文件 HASH', translated).map((tool) => tool.id)).toEqual(['file-hash']);
   });
 });

@@ -1,0 +1,744 @@
+/* File HASH — layered on the shared .tool-body primitives (tool-compat.css).
+   Tokens only: no literal colours except the allowed #fff on gradient fills. */
+
+.tool-fh {
+  gap: 16px;
+  /* This tool is a two-pane workspace: use the whole tool area, not the
+     shared 1180px reading width from .tool-body. */
+  max-width: none;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .tool-fh {
+    padding-inline: 16px;
+  }
+}
+
+/* The split panes fill that full width. */
+.tool-fh .fh-split {
+  width: 100%;
+}
+
+.fh-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.fh-note {
+  margin: 0;
+  max-width: 620px;
+  text-align: right;
+}
+
+.fh-split {
+  display: grid;
+  /* Fixed, comfortable config column; everything left over is result space. */
+  grid-template-columns: 420px minmax(0, 1fr);
+  gap: 0;
+  /* Fill the tool viewport so the result pane can centre its waiting state. */
+  min-height: calc(100vh - 190px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: var(--glass-bg);
+  overflow: hidden;
+}
+
+/* Left configuration column */
+.fh-config {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-right: 1px solid var(--glass-border);
+}
+
+/* Right result column */
+.fh-result-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fh-pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 41px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--glass-border);
+  color: var(--text-active);
+  font-size: var(--font-size-base);
+  flex-shrink: 0;
+}
+
+.fh-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.fh-config-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px;
+}
+
+.fh-result-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px;
+  overflow: auto;
+}
+
+.fh-sign-button {
+  width: 100%;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .fh-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fh-config {
+    border-right: 0;
+    border-bottom: 1px solid var(--glass-border);
+  }
+}
+
+/* ---------- fields side by side ---------- */
+.fh-duo > * {
+  min-width: 0;
+}
+
+/* ---------- cards ---------- */
+.fh-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fh-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 26px;
+}
+
+.fh-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+.fh-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* ---------- settings steps ---------- */
+.fh-steps {
+  gap: 0;
+  padding: 0;
+}
+
+.fh-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+}
+
+.fh-step + .fh-step {
+  border-top: 1px solid var(--border-default);
+}
+
+.fh-step-title {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- algorithm options ---------- */
+.fh-options {
+  display: grid;
+  /* Two columns keep every label + tag readable in the 420px config column. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fh-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 10px;
+  white-space: nowrap;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  text-align: left;
+  transition:
+    border-color var(--motion-fast),
+    background var(--motion-fast);
+}
+
+.fh-option:hover:not(:disabled) {
+  border-color: var(--accent-secondary);
+  background: var(--bg-hover);
+}
+
+.fh-option-label {
+  font-family: var(--font-family-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* The selected algorithm stays tinted even without hover. */
+/* Same treatment as the selected key length: gradient fill, white text. */
+/* Match .segmented button.active; the extra .tool-body scope wins over
+   the shared button baseline that is loaded after this module. */
+:global(.tool-body) .fh-option-active {
+  border-color: transparent;
+  background: var(--aurora-grad);
+  color: #fff;
+  box-shadow:
+    0 0 0 2px color-mix(in oklab, var(--accent-primary) 26%, transparent),
+    0 6px 14px -10px var(--accent-primary);
+}
+
+:global(.tool-body) .fh-option-active:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--aurora-grad);
+}
+
+:global(.tool-body) .fh-option-active .fh-option-label {
+  color: #fff;
+}
+
+:global(.tool-body) .fh-option-active :global(.tag) {
+  border-color: color-mix(in oklab, #fff 38%, transparent);
+  background: color-mix(in oklab, #fff 16%, transparent);
+  color: #fff;
+}
+
+/* ---------- amount + unit pickers ---------- */
+.fh-size-field {
+  width: 100%;
+  max-width: 220px;
+}
+
+.fh-param-field {
+  flex: 1 1 180px;
+  max-width: 260px;
+}
+
+.fh-size-input {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.fh-size-input input {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: right;
+}
+
+.fh-size-input select {
+  flex: 0 0 74px;
+  min-width: 0;
+  max-width: 74px;
+  padding-inline: 8px;
+}
+
+.fh-size-input input:disabled,
+.fh-size-input select:disabled {
+  opacity: 0.55;
+}
+
+/* ---------- destination ---------- */
+.fh-destination {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px dashed var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-tertiary);
+}
+
+.fh-destination-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.fh-destination-row .fh-file-actions {
+  margin-inline-start: auto;
+}
+
+.fh-destination .fh-file-path {
+  flex-basis: auto;
+}
+
+/* ---------- action summary ---------- */
+.fh-summary {
+  font-size: 12px;
+}
+
+/* Inside the result pane the summary introduces the run controls. */
+.fh-summary-inline {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-default);
+}
+
+/* Waiting state of a result pane, centred like the QR preview. */
+.fh-result-blank {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  padding: 24px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-align: center;
+}
+
+.fh-action-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: var(--glass-bg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* ---------- key ---------- */
+/* Input and the text/hex switch sit on one line; the switch keeps its width. */
+.fh-key-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fh-key-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.fh-key-row .segmented {
+  flex: 0 0 auto;
+}
+
+/* Accessible label for compact inline fields. */
+.fh-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Save controls live under the signature in the result pane. */
+.fh-save-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-default);
+}
+
+.fh-block-title {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Primary action at the end of the result pane. */
+.fh-sign-action {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+/* Chunk mode + amount + unit on a single line. */
+.fh-chunk-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fh-chunk-row .segmented {
+  flex: 0 0 auto;
+}
+
+.fh-chunk-row .fh-size-field {
+  flex: 0 1 200px;
+  width: auto;
+  max-width: 200px;
+}
+
+/* Footer toggle and format switch share a line. */
+.fh-save-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+/* Destination: file name, then its actions on the same line. */
+.fh-destination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fh-destination .fh-file-actions {
+  margin: 0;
+  margin-inline-start: auto;
+}
+
+.fh-destination .fh-hint-line {
+  flex-basis: 100%;
+}
+
+/* Verified algorithm + chunk pickers on one line. */
+.fh-param-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 10px;
+}
+
+.fh-param-row .fh-param-field {
+  flex: 1 1 140px;
+  max-width: none;
+}
+
+.fh-param-row .fh-size-field {
+  flex: 0 0 170px;
+  max-width: 170px;
+}
+
+/* Invalid key: the field itself carries the error, no extra line. */
+.fh-key-row input.invalid {
+  border-color: var(--accent-error);
+  background: var(--accent-error-bg);
+}
+
+.fh-key-row input.invalid:focus {
+  border-color: var(--accent-error);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent-error) 22%, transparent);
+}
+
+/* Random length + generate sit on one compact line. */
+.fh-key-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 560px) {
+  .fh-key-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* Chunk and destination paths stay inside their card at any width. */
+.fh-file-path,
+.fh-destination .fh-file-path {
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+/* ---------- algorithm chips ---------- */
+.fh-chip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-start;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  text-align: left;
+  transition:
+    border-color var(--motion-fast),
+    background var(--motion-fast);
+}
+
+.fh-chip:hover:not(:disabled) {
+  border-color: var(--accent-secondary);
+  background: var(--bg-hover);
+}
+
+.fh-chip.active {
+  border-color: var(--border-focus);
+  background: var(--accent-color-weak);
+  box-shadow: 0 0 0 3px var(--accent-color-weak);
+}
+
+.fh-chip-label {
+  font-family: var(--font-family-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* ---------- file ---------- */
+.fh-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px dashed var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-tertiary);
+}
+
+.fh-file-empty {
+  justify-content: center;
+  color: var(--text-quaternary);
+  font-size: 12px;
+}
+
+.fh-file-name {
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.fh-file-size {
+  padding: 1px 7px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--badge-bg);
+  white-space: nowrap;
+}
+
+.fh-file-path {
+  flex: 1 1 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--text-quaternary);
+  font-size: 11px;
+  word-break: break-all;
+}
+
+.fh-file-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.fh-hint-line {
+  margin: 0;
+}
+
+/* ---------- chunk ---------- */
+/* ---------- output ---------- */
+.fh-output-row {
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fh-save {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fh-submit {
+  margin-top: 2px;
+}
+
+/* ---------- result ---------- */
+.fh-signature {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-height: 180px;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.fh-signature-input {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.fh-kv {
+  grid-template-columns: 92px minmax(0, 1fr);
+}
+
+.fh-kv dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.fh-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fh-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.fh-preview-scroll {
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+}
+
+.fh-preview-scroll .data-table th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-elevated);
+}
+
+.fh-digest {
+  /* Favours the digest column over chunk/offset/length, which are short. */
+  min-width: 260px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.fh-copy-cell {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.fh-copy-compact {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  color: var(--text-tertiary);
+}
+
+.fh-copy-compact:hover:not(:disabled) {
+  color: var(--accent-secondary);
+}
+
+.fh-final-row td {
+  border-top: 1px solid var(--border-subtle);
+  color: var(--accent-secondary);
+  font-weight: 600;
+}
+
+/* ---------- verdict ---------- */
+.fh-verdict {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  background: var(--bg-secondary);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.fh-verdict.ok {
+  border-color: color-mix(in oklab, var(--accent-success) 45%, transparent);
+  background: var(--accent-success-bg);
+  color: var(--accent-success);
+}
+
+.fh-verdict.bad {
+  border-color: color-mix(in oklab, var(--accent-error) 45%, transparent);
+  background: var(--accent-error-bg);
+  color: var(--accent-error);
+}
+
+.fh-verdict-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: color-mix(in oklab, currentColor 14%, transparent);
+  font-size: 15px;
+}
+
+@media (max-width: 760px) {
+  .fh-duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fh-size-field {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fh-chip {
+    transition: none;
+  }
+}

@@ -51,7 +51,7 @@ network connections.
 
 ### Can I use DevDeck offline?
 
-Yes. All 27 built-in tools work offline. Marketplace actions and plugin network
+Yes. All 28 built-in tools work offline. Marketplace actions and plugin network
 features need connectivity only when their manifests declare it.
 
 ## Updates
@@ -79,7 +79,7 @@ startup. Use **Settings → General** to change them.
 
 ### Why do some labels stay in English?
 
-The shell, pages, and all 27 tools are translated. Technical protocol tokens
+The shell, pages, and all 28 tools are translated. Technical protocol tokens
 (MQTT statuses, WebSocket states, certificate fields) intentionally remain in
 English.
 

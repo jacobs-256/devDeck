@@ -23,6 +23,7 @@ const MqttTool = lazy(() => import('../legacy-renderer/components/ModuleTools/Mq
 const PingTestTool = lazy(() => import('../legacy-renderer/components/ModuleTools/PingTest/index'));
 const PinyinTool = lazy(() => import('../legacy-renderer/components/ModuleTools/PinyinConverter/index'));
 const QrCodeTool = lazy(() => import('../legacy-renderer/components/ModuleTools/QrCodeGenerator/index'));
+const FileHashTool = lazy(() => import('./module-tools/file-hash/FileHashTool'));
 const RegexTesterTool = lazy(() => import('../legacy-renderer/components/ModuleTools/RegexTester/index'));
 const StringEncryptTool = lazy(() => import('../legacy-renderer/components/ModuleTools/StringEncrypt/index'));
 const TextDiffTool = lazy(() => import('../legacy-renderer/components/ModuleTools/TextDiff/index'));
@@ -261,6 +262,17 @@ export const TOOLS: ToolDefinition[] = [
     category: 'crypto',
     keywords: ['aes', 'encrypt', 'decrypt', 'password'],
     component: StringEncryptTool,
+  },
+  {
+    id: 'file-hash',
+    nameKey: 'tool.file-hash.name',
+    descriptionKey: 'tool.file-hash.desc',
+    name: 'File HASH',
+    description:
+      'Sign files with an HMAC keyed hash (one-shot or chunked) and verify them, even with the signature embedded in the file.',
+    category: 'crypto',
+    keywords: ['hash', 'hmac', 'signature', 'sign', 'verify', 'checksum', 'chunk', 'md5', 'sha256'],
+    component: FileHashTool,
   },
   {
     id: 'regex-tester',

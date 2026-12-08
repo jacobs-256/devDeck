@@ -46,7 +46,7 @@ crates/                    无框架依赖的策略层
 
 | 路径                           | 用途                                         |
 | ------------------------------ | -------------------------------------------- |
-| `apps/desktop/src`             | React 渲染层：legacy 外壳、27 个工具、插件桥 |
+| `apps/desktop/src`             | React 渲染层：legacy 外壳、28 个工具、插件桥 |
 | `apps/desktop/src/legacy`      | 侧边栏、首页、工具页、应用市场、设置         |
 | `apps/desktop/src/theme`       | legacy 颜色/字体 token 与全局样式            |
 | `apps/desktop/src-tauri`       | Tauri 配置、Rust 宿主、capabilities          |
@@ -161,7 +161,7 @@ apps/desktop/src/tools/
 
 - 词典是扁平 key 映射；`zh-CN` 的类型是 `Dictionary`，缺 key 会导致 TypeScript 构建失败
 - `translate()` 支持 `{name}` 插值，未知 key 回退为 key 本身
-- 全部 27 个工具的名称、描述、分类与正文均已翻译。协议/状态类标识（例如 MQTT 连接状态、WebSocket readyState 名称）保留技术原文。
+- 全部 28 个工具的名称、描述、分类与正文均已翻译。协议/状态类标识（例如 MQTT 连接状态、WebSocket readyState 名称）保留技术原文。
 
 ## 测试策略
 

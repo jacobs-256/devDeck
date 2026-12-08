@@ -153,6 +153,7 @@ pub fn desktop_settings_set(
 }
 
 #[tauri::command]
+#[allow(clippy::too_many_arguments)]
 pub async fn mqtt_connect(
     state: State<'_, AppState>,
     broker: String,
@@ -160,6 +161,17 @@ pub async fn mqtt_connect(
     username: Option<String>,
     password: Option<String>,
     keep_alive: Option<u16>,
+    connection_id: Option<String>,
+    connect_timeout: Option<u64>,
+    clean_session: Option<bool>,
+    ssl_secure: Option<bool>,
+    alpn: Option<String>,
+    ca_pem: Option<String>,
+    client_cert_pem: Option<String>,
+    client_key_pem: Option<String>,
+    ca_data_b64: Option<String>,
+    client_cert_data_b64: Option<String>,
+    client_key_data_b64: Option<String>,
 ) -> Result<String, DevDeckError> {
     // Validate first so malformed URLs fail even before any network activity.
     validate_broker(&broker)?;
@@ -171,6 +183,19 @@ pub async fn mqtt_connect(
             username.as_deref(),
             password.as_deref(),
             keep_alive.unwrap_or(60),
+            &crate::mqtt::MqttConnectOptions {
+                connection_id,
+                connect_timeout_secs: connect_timeout,
+                clean_session,
+                verify_server_cert: ssl_secure,
+                alpn,
+                ca_pem,
+                client_cert_pem,
+                client_key_pem,
+                ca_data_b64,
+                client_cert_data_b64,
+                client_key_data_b64,
+            },
         )
         .await
 }

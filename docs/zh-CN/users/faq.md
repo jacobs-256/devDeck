@@ -36,7 +36,7 @@ https://github.com/jacobs-256/devDeck/releases/download/marketplace/registry.jso
 
 ### 可以离线使用吗？
 
-可以。27 个内置工具均离线可用；只有声明了网络权限的插件需要联网。
+可以。28 个内置工具均离线可用；只有声明了网络权限的插件需要联网。
 
 ## 更新
 

@@ -96,6 +96,7 @@ let msgIdCounter = 0;
 
 export default function MqttWorkspace({ config, status: externalStatus, onEdit, onCopy, onDelete }: Props) {
   const [status, setStatus] = useState<ConnStatus>('disconnected');
+  const [statusMessage, setStatusMessage] = useState('');
   const [subs, setSubs] = useState<Sub[]>([]);
   const [messages, setMessages] = useState<MqttMessage[]>([]);
   const [subTopic, setSubTopic] = useState('');
@@ -132,6 +133,7 @@ export default function MqttWorkspace({ config, status: externalStatus, onEdit, 
   useEffect(() => {
     const next = externalStatus as ConnStatus | undefined;
     if (next) setStatus(next);
+    if (next === 'connected') setStatusMessage('');
   }, [externalStatus]);
 
   useEffect(() => {
@@ -247,6 +249,7 @@ export default function MqttWorkspace({ config, status: externalStatus, onEdit, 
     const off3 = onSdkEvent<{ id: string; message: string }>('mqtt.error', (data) => {
       if (data?.id !== config.id) return;
       setStatus('error');
+      setStatusMessage(data.message || t('connError'));
     });
     const off4 = onSdkEvent<{ id: string }>('mqtt.close', (data) => {
       if (data?.id !== config.id) return;
@@ -388,6 +391,7 @@ export default function MqttWorkspace({ config, status: externalStatus, onEdit, 
   const handleConnect = useCallback(async () => {
     disconnectingRef.current = false;
     setStatus('connecting');
+    setStatusMessage('');
     await mqttConnect({
       id: config.id,
       protocol: config.protocol,
@@ -600,6 +604,9 @@ export default function MqttWorkspace({ config, status: externalStatus, onEdit, 
           </button>
         )}
       </div>
+      {status === 'error' && statusMessage && (
+        <div className={styles.connError}>{t('connFailed', { message: statusMessage })}</div>
+      )}
 
       <div className={styles.main}>
         <div className={styles.leftPanel} style={{ width: leftWidth, minWidth: leftWidth }}>

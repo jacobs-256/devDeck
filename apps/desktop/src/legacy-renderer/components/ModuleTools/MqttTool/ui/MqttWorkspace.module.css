@@ -24,6 +24,16 @@
   white-space: nowrap;
 }
 
+.connError {
+  padding: 6px 16px;
+  color: var(--accent-error);
+  background: var(--accent-error-bg);
+  font-size: var(--font-size-small);
+  line-height: 1.4;
+  border-bottom: 1px solid var(--glass-border);
+  word-break: break-word;
+}
+
 .statusDot {
   display: inline-block;
   width: 8px;

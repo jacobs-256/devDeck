@@ -352,6 +352,9 @@ const en = {
 
   'tool.string-encrypt.name': 'String Encryption',
   'tool.string-encrypt.desc': 'Encrypt and decrypt text with AES-256-GCM and a password.',
+  'tool.file-hash.name': 'File HASH',
+  'tool.file-hash.desc':
+    'Sign files with a keyed hash (one-shot or chunked) and verify the signature later.',
   'tool.regex-tester.name': 'Regex Tester',
   'tool.regex-tester.desc': 'Test JavaScript regular expressions with groups, named groups, and replace.',
   'tool.markdown-preview.name': 'Markdown Preview',
@@ -703,6 +706,8 @@ const zhCN: Dictionary = {
 
   'tool.string-encrypt.name': '字符串加密',
   'tool.string-encrypt.desc': '使用 AES-256-GCM 与密码加密、解密文本。',
+  'tool.file-hash.name': '文件 HASH',
+  'tool.file-hash.desc': '用密钥 HASH（一次性或分区）为文件签名，并可随时校验签名。',
   'tool.regex-tester.name': '正则测试',
   'tool.regex-tester.desc': '测试 JavaScript 正则，支持分组、命名分组与替换。',
   'tool.markdown-preview.name': 'Markdown 预览',

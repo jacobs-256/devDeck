@@ -17,7 +17,7 @@ pnpm dev            # tauri dev（Vite + Rust 宿主）
 
 | 路径                           | 职责                                                       |
 | ------------------------------ | ---------------------------------------------------------- |
-| `apps/desktop/src`             | React 渲染层：legacy 外壳/页面、27 个工具、主题            |
+| `apps/desktop/src`             | React 渲染层：legacy 外壳/页面、28 个工具、主题            |
 | `apps/desktop/src-tauri`       | Rust 宿主：命令、插件协议、socket、SSH、MQTT、证书、更新器 |
 | `crates/devdeck-contract`   | 清单、权限、注册表模型、错误                               |
 | `crates/devdeck-capability` | 能力代理、白名单、路径沙箱                                 |

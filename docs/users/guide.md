@@ -1,6 +1,6 @@
 # User Guide
 
-DevDeck is a desktop toolbox with 27 built-in utilities and an open plugin
+DevDeck is a desktop toolbox with 28 built-in utilities and an open plugin
 marketplace. This guide covers the interface, plugins, settings, and shortcuts.
 
 ## Install

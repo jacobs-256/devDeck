@@ -5,8 +5,19 @@ All notable changes to DevDeck are documented here. The format follows
 
 ## Unreleased
 
+## 3.1.0 — 2026-12-08
+
 ### Added
 
+- **File HASH** tool under Security: keyed HMAC signatures over files with
+  MD5 / SHA-1 / SHA-256 / SHA-512, either one-shot or per-chunk (each chunk's
+  digest is concatenated and hashed again), a random-key generator, and an
+  optional `\0DEVHASH1` footer appended to (or written next to) the signed file
+  that records the algorithm, chunking, size, and signature. The Verify tab
+  recomputes the signature from the same key — using the footer's parameters
+  when present — and reports match/mismatch side by side. Hashing streams
+  through the Rust host, so large files never load into memory and the key is
+  never stored.
 - Local `file://` registry and `.zip` package support for offline plugin
   development (development builds only; release builds use the official registry).
 - Release builds hide custom registry inputs/removal and show only the official
@@ -14,6 +25,9 @@ All notable changes to DevDeck are documented here. The format follows
 
 ### Fixed
 
+- MQTT certificate pickers show the selected filename, and `mqtts://` connections
+  send the chosen CA, client certificate, and private key. Connection failures
+  stay visible instead of flipping straight back to disconnected.
 - Tauri `{ code, message }` errors render as readable messages instead of
   `[object Object]`.
 - JSON editors (JWT header/payload and the JSON formatter/converter editors)

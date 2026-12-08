@@ -1,6 +1,6 @@
 # DevDeck
 
-A plugin-first desktop toolbox for developers: 27 built-in utilities, a signed
+A plugin-first desktop toolbox for developers: 28 built-in utilities, a signed
 plugin marketplace, and a Rust host packaged with **Tauri 2** for macOS and
 Windows.
 
@@ -28,14 +28,14 @@ Download the latest release from
 Updates are verified with the updater signing key and can be checked from
 **Settings → Updates**.
 
-## Built-in tools (27)
+## Built-in tools (28)
 
-| Category  | Tools                                                                                                        |
-| --------- | ------------------------------------------------------------------------------------------------------------ |
-| Developer | JSON Formatter, JSON ↔ YAML, JSON ↔ XML, HTML Editor, JS Formatter, Regex Tester, UUID Generator             |
-| Text      | Base64, URL Codec, Unicode Inspector, Pinyin Converter, QR Code, Wi-Fi QR, Markdown Preview, Text Diff       |
-| Network   | IP Calculator, Ping Test, MQTT Client, Tracert, WebSocket Tester                                             |
-| Security  | Key Pair, CA Generator, CSR Generator, Issue Certificate, Certificate Viewer, JWT Decoder, String Encryption |
+| Category  | Tools                                                                                                                   |
+| --------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Developer | JSON Formatter, JSON ↔ YAML, JSON ↔ XML, HTML Editor, JS Formatter, Regex Tester, UUID Generator                        |
+| Text      | Base64, URL Codec, Unicode Inspector, Pinyin Converter, QR Code, Wi-Fi QR, Markdown Preview, Text Diff                  |
+| Network   | IP Calculator, Ping Test, MQTT Client, Tracert, WebSocket Tester                                                        |
+| Security  | Key Pair, CA Generator, CSR Generator, Issue Certificate, Certificate Viewer, JWT Decoder, String Encryption, File HASH |
 
 All tools run locally. Network and certificate operations are implemented in
 Rust (TCP handshake, MQTT client, certificate generation/parsing, SSH/SFTP) or
@@ -130,7 +130,7 @@ The native menu also exposes Settings, theme, language, and About. See
 devdeck/
 ├── apps/desktop/                 Tauri app (React renderer + src-tauri host)
 │   ├── src/legacy/               Restored main-branch shell and pages
-│   ├── src/tools/               27 built-in tools + registry/tests
+│   ├── src/tools/               28 built-in tools + registry/tests
 │   ├── src/theme/               Legacy color/type tokens and globals
 │   └── src-tauri/               Rust host, plugin protocol, commands
 ├── crates/                      Rust workspace

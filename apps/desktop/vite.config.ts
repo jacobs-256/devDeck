@@ -4,6 +4,14 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  css: {
+    modules: {
+      // `styles.fhCard` must resolve for `.fh-card`; Vite exports only hyphenated
+      // keys by default, so every camelCase lookup returned undefined. `camelCase`
+      // keeps both spellings, so existing `styles['some-class']` code still works.
+      localsConvention: 'camelCase',
+    },
+  },
   resolve: {
     alias: [
       {
@@ -19,7 +27,9 @@ export default defineConfig({
   clearScreen: false,
   server: {
     port: 5173,
-    strictPort: false,
+    // tauri.conf.json pins devUrl to 5173; failing fast beats silently moving to
+    // another port, which would leave the window pointed at a stale dev server.
+    strictPort: true,
     watch: { ignored: ['**/src-tauri/**'] },
   },
   build: {

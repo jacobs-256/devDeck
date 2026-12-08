@@ -99,7 +99,9 @@ function ensureMqttBridge() {
   if (mqttBridge) return mqttBridge;
   mqttBridge = listen<any>('tool-mqtt', (event) => {
     const payload = event.payload ?? {};
-    const legacyId = [...mqttSessions.entries()].find(([, sid]) => sid === payload.sessionId)?.[0];
+    const legacyId =
+      payload.connectionId ||
+      [...mqttSessions.entries()].find(([, sid]) => sid === payload.sessionId)?.[0];
     if (!legacyId) return;
     if (payload.event === 'connected') emit('mqtt', legacyId, 'connected', {});
     else if (payload.event === 'disconnected') emit('mqtt', legacyId, 'close', {});
@@ -312,14 +314,43 @@ const api = {
 
   mqttConnect: async (params: any) => {
     try {
-      void ensureMqttBridge();
-      const broker = `${params.protocol ?? 'mqtt://'}${params.host}:${params.port}${params.path && params.path !== '/' ? params.path : ''}`;
+      await ensureMqttBridge();
+      const protocol = params.protocol ?? 'mqtt://';
+      const websocket = protocol === 'ws://' || protocol === 'wss://';
+      const path = params.path && params.path !== '/' ? params.path : '';
+      // The connection form stores `/mqtt` for websocket brokers. mqtt/mqtts
+      // URLs must not include that path, or the host rejects the address.
+      const broker = websocket
+        ? `${protocol}${params.host}:${params.port}${path}`
+        : `${protocol}${params.host}:${params.port}`;
+      const missing = (name?: string, pem?: string, encoded?: string) =>
+        Boolean(name) && !pem && !encoded;
+      if (missing(params.caFile, params.caPem, params.caDataB64)) {
+        throw new Error('CA 文件已选择，但内容没有保存。请重新选择证书文件。');
+      }
+      if (missing(params.clientCert, params.clientCertPem, params.clientCertDataB64)) {
+        throw new Error('客户端证书已选择，但内容没有保存。请重新选择证书文件。');
+      }
+      if (missing(params.clientKey, params.clientKeyPem, params.clientKeyDataB64)) {
+        throw new Error('客户端私钥已选择，但内容没有保存。请重新选择 key 文件。');
+      }
       const sessionId = await invoke<string>('mqtt_connect', {
         broker,
         clientId: params.clientId || null,
         username: params.username || null,
         password: params.password || null,
-        keepAlive: 60,
+        keepAlive: params.keepAlive ?? 60,
+        connectionId: params.id || null,
+        connectTimeout: params.connectTimeout ?? 10,
+        cleanSession: params.cleanStart !== false,
+        sslSecure: params.sslSecure !== false,
+        alpn: params.alpn || null,
+        caPem: params.caPem || null,
+        clientCertPem: params.clientCertPem || null,
+        clientKeyPem: params.clientKeyPem || null,
+        caDataB64: params.caDataB64 || null,
+        clientCertDataB64: params.clientCertDataB64 || null,
+        clientKeyDataB64: params.clientKeyDataB64 || null,
       });
       mqttSessions.set(params.id, sessionId);
       return { ok: true };

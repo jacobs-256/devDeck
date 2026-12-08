@@ -10,7 +10,9 @@
 
 mod certs;
 mod commands;
+mod file_hash;
 mod files;
+mod hash;
 mod http;
 mod logs;
 mod mqtt;
@@ -300,6 +302,12 @@ pub fn run() {
             commands::service_status,
             commands::service_check,
             commands::plugin_sdk_call,
+            file_hash::commands::file_hash_pick_file,
+            file_hash::commands::file_hash_pick_save_path,
+            file_hash::commands::file_hash_inspect,
+            file_hash::commands::file_hash_digest,
+            file_hash::commands::file_hash_sign,
+            file_hash::commands::file_hash_verify,
         ])
         .run(tauri::generate_context!())
         .expect("failed to run DevDeck");

@@ -51,7 +51,7 @@ makes it testable and reusable by CLI tooling.
 
 | Path                           | Purpose                                                          |
 | ------------------------------ | ---------------------------------------------------------------- |
-| `apps/desktop/src`             | React renderer: legacy shell/pages, 27 tools, plugin bridge      |
+| `apps/desktop/src`             | React renderer: legacy shell/pages, 28 tools, plugin bridge      |
 | `apps/desktop/src/legacy`      | Sidebar, dashboard, tools workspace, module center, settings     |
 | `apps/desktop/src/theme`       | Legacy color/type tokens and global styles                       |
 | `apps/desktop/src-tauri`       | Tauri configuration, Rust host, capabilities                     |
@@ -230,7 +230,7 @@ the theme and applied on startup.
 - Dictionaries are flat, keyed maps; `zh-CN` is typed as `Dictionary`, so a
   missing key fails the TypeScript build.
 - `translate()` supports `{name}` interpolation and falls back to the key.
-- All 27 tool bodies, names, descriptions, and categories are translated.
+- All 28 tool bodies, names, descriptions, and categories are translated.
   Protocol/status tokens (for example MQTT connection states or WebSocket
   readyState names) stay as technical terms.
 
