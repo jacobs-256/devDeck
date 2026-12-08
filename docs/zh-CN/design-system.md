@@ -1,9 +1,7 @@
 # 设计规范与界面布局 — 极光 Aurora
 
 DevDeck 使用 **Aurora（极光 / Spectrum）** 设计语言，该方案在 2026.11 的界面评审中选定，
-取代旧的锌灰 / 翡翠绿配色。Token 以
-[`apps/desktop/src/theme/variables.css`](../../apps/desktop/src/theme/variables.css)
-为准；本文档与 `AGENTS.txt` 为设计依据。2026.11 的一次性评审原型在方案确定后已移除。
+取代旧的锌灰 / 翡翠绿配色。Token 以 `apps/desktop/src/theme/variables.css` 为准；本文档与 `AGENTS.txt` 为设计依据。2026.11 的一次性评审原型在方案确定后已移除。
 
 Aurora 保留原 Electron 应用的信息架构，只替换视觉语言：颜色、玻璃表面、圆角、渐变与密度。
 
@@ -168,13 +166,13 @@ Aurora 是深靛底色上的紫→青环境光，深色为默认，浅色是独�
 
 | 路径                                                                                 | 职责                         |
 | ------------------------------------------------------------------------------------ | ---------------------------- |
-| [`apps/desktop/src/theme/variables.css`](../../apps/desktop/src/theme/variables.css) | Aurora token（唯一来源）     |
+| `apps/desktop/src/theme/variables.css`                                               | Aurora token（唯一来源）     |
 | `apps/desktop/src/theme/global.css`                                                  | 环境光、reset、焦点、动效    |
 | `apps/desktop/src/theme/toolkit.css`                                                 | `dtb-*` 共享基础组件         |
 | `apps/desktop/src/styles/tool-compat.css`                                            | 所有内置工具共用的控件样式   |
 | `apps/desktop/src/legacy/*.module.css`                                               | 侧栏、首页、工具、市场、设置 |
 | `marketplace/shared/theme/*`                                                         | 插件 token 镜像              |
-| [`AGENTS.txt`](../../AGENTS.txt)                                                     | 后续模块必须遵守的规则       |
+| `AGENTS.txt`                                                                         | 后续模块必须遵守的规则       |
 
 ## 键盘快捷键
 

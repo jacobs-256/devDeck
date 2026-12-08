@@ -3,7 +3,7 @@
 DevDeck uses the **Aurora (Spectrum)** design language, selected in the
 2026.11 UI review. It replaces the legacy zinc/emerald palette. The shipped
 tokens live in
-[`apps/desktop/src/theme/variables.css`](../apps/desktop/src/theme/variables.css).
+`apps/desktop/src/theme/variables.css`.
 This document and `AGENTS.txt` are the design reference; the one-off 2026.11
 review prototypes were removed after the direction was adopted.
 
@@ -188,13 +188,13 @@ tokens in `marketplace/shared/theme/*`. `followHostTheme()` applies
 
 | Path                                                                              | Responsibility                            |
 | --------------------------------------------------------------------------------- | ----------------------------------------- |
-| [`apps/desktop/src/theme/variables.css`](../apps/desktop/src/theme/variables.css) | Aurora tokens (source of truth)           |
+| `apps/desktop/src/theme/variables.css`                                            | Aurora tokens (source of truth)           |
 | `apps/desktop/src/theme/global.css`                                               | Root field, reset, focus, motion          |
 | `apps/desktop/src/theme/toolkit.css`                                              | Shared `dtb-*` primitives                 |
 | `apps/desktop/src/styles/tool-compat.css`                                         | Controls shared by all ported tools       |
 | `apps/desktop/src/legacy/*.module.css`                                            | Shell, dashboard, tools, market, settings |
 | `marketplace/shared/theme/*`                                                      | Plugin token mirror                       |
-| [`AGENTS.txt`](../AGENTS.txt)                                                     | Mandatory rules for future modules        |
+| `AGENTS.txt`                                                                      | Mandatory rules for future modules        |
 
 ## Keyboard shortcuts
 

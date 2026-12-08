@@ -6,9 +6,6 @@ repo_name: jacobs-256/devDeck
 docs_dir: ../docs
 site_dir: site
 
-exclude_docs: |
-  README.md
-
 theme:
   name: material
   language: en
@@ -19,6 +16,11 @@ theme:
     - content.code.copy
     - search.suggest
     - search.highlight
+
+markdown_extensions:
+  - attr_list
+  - toc:
+      permalink: true
 
 plugins:
   - search
