@@ -33,7 +33,7 @@ use std::path::Path;
 use std::sync::Arc;
 
 use tauri::menu::{MenuBuilder, MenuItemBuilder, PredefinedMenuItem, SubmenuBuilder};
-use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
+use tauri::tray::{MouseButton, TrayIconBuilder, TrayIconEvent};
 use tauri::{Emitter, Manager, WindowEvent};
 use tauri_plugin_dialog::{DialogExt, MessageDialogButtons};
 
@@ -106,12 +106,19 @@ pub(crate) fn sync_tray(app: &tauri::AppHandle, enabled: bool) {
             _ => {}
         })
         .on_tray_icon_event(|tray, event| {
-            if let TrayIconEvent::Click {
-                button: MouseButton::Left,
-                button_state: MouseButtonState::Up,
-                ..
-            } = event
-            {
+            // macOS status items often report the click as mouse-down only.
+            // Showing on either edge still just reveals the same window.
+            let activate = matches!(
+                event,
+                TrayIconEvent::Click {
+                    button: MouseButton::Left,
+                    ..
+                } | TrayIconEvent::DoubleClick {
+                    button: MouseButton::Left,
+                    ..
+                }
+            );
+            if activate {
                 show_main(tray.app_handle());
             }
         })
@@ -121,10 +128,7 @@ pub(crate) fn sync_tray(app: &tauri::AppHandle, enabled: bool) {
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _argv, _cwd| {
-            if let Some(window) = app.get_webview_window("main") {
-                let _ = window.unminimize();
-                let _ = window.set_focus();
-            }
+            show_main(app);
         }))
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
@@ -309,6 +313,16 @@ pub fn run() {
             file_hash::commands::file_hash_sign,
             file_hash::commands::file_hash_verify,
         ])
-        .run(tauri::generate_context!())
-        .expect("failed to run DevDeck");
+        .build(tauri::generate_context!())
+        .expect("failed to run DevDeck")
+        .run(|app, event| {
+            // A hidden window stays in the Dock. macOS asks the app to reopen
+            // it when that icon is clicked; without this the window never returns.
+            #[cfg(target_os = "macos")]
+            if let tauri::RunEvent::Reopen { .. } = &event {
+                show_main(app);
+            }
+            #[cfg(not(target_os = "macos"))]
+            let _ = (app, &event);
+        });
 }

@@ -40,7 +40,7 @@ https://github.com/jacobs-256/devDeck/releases/download/marketplace/registry.jso
 
 ## 更新
 
-在 **设置 → Updates** 点击 **Check for updates**。更新包从 GitHub Releases 下载并验签。3.0.0 没有后台自动检查开关。
+在 **设置 → Updates** 点击 **Check for updates**。更新包从 GitHub Releases 下载并验签。3.1.1 没有后台自动检查开关。
 
 ## 外观与语言
 

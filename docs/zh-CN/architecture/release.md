@@ -29,8 +29,8 @@ cargo fmt --all -- --check && cargo clippy --workspace --all-targets
 cargo test --workspace
 
 git add -A
-git commit -m "chore(release): 3.1.0"
-git tag v3.1.0
+git commit -m "chore(release): 3.1.1"
+git tag v3.1.1
 git push origin HEAD --tags
 ```
 

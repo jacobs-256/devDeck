@@ -5,6 +5,14 @@ All notable changes to DevDeck are documented here. The format follows
 
 ## Unreleased
 
+## 3.1.1 — 2026-12-10
+
+### Fixed
+
+- Choosing **Minimize to tray** when closing the window now comes back when the
+  Dock icon (macOS) or tray icon is clicked. A second launch of an already
+  running app also shows the existing window.
+
 ## 3.1.0 — 2026-12-08
 
 ### Added

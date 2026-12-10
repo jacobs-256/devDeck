@@ -9,7 +9,7 @@
 
 Please include:
 
-- DevDeck version (for example 3.0.0)
+- DevDeck version (for example 3.1.1)
 - OS and architecture
 - Steps to reproduce
 - Screenshots or logs when relevant

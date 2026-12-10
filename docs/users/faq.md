@@ -68,7 +68,7 @@ from GitHub Releases and verifies the updater signature before installing.
 - Check connectivity to GitHub Releases.
 - Restart the app and try again.
 
-There is no background auto-check toggle in 3.0.0; updates are checked manually.
+There is no background auto-check toggle in 3.1.1; updates are checked manually.
 
 ## Appearance and language
 
