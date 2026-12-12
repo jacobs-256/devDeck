@@ -271,6 +271,7 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             commands::app_info,
+            commands::app_relaunch,
             commands::plugin_list,
             commands::plugin_uninstall,
             commands::plugin_set_enabled,

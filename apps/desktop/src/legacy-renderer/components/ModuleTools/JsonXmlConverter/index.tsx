@@ -8,6 +8,7 @@ import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
 import { search, searchKeymap } from '@codemirror/search';
 import { bracketMatching } from '@codemirror/language';
 import { useSplitPane } from '@@components';
+import { codemirrorCspNonce } from '../../../codemirror/cspNonce';
 import ResponsiveActions from '../../ResponsiveActions';
 import { useI18n, getModuleLocale } from '../../../i18n';
 import { useTheme } from '../../../theme';
@@ -176,6 +177,7 @@ export default function JsonXmlConverter() {
     const state = EditorState.create({
       doc: jsonInput,
       extensions: [
+        codemirrorCspNonce(),
         lineNumbers(),
         history(),
         bracketMatching(),

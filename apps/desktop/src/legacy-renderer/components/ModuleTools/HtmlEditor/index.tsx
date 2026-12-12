@@ -24,6 +24,7 @@ import {
   VscWand,
 } from 'react-icons/vsc';
 import { ToolSection } from '@@components';
+import { codemirrorCspNonce } from '../../../codemirror/cspNonce';
 
 const DEFAULT_HTML = `<!DOCTYPE html>
 <html>
@@ -105,6 +106,7 @@ export default function HtmlEditor() {
     const state = EditorState.create({
       doc: input,
       extensions: [
+        codemirrorCspNonce(),
         lineNumbers(),
         history(),
         bracketMatching(),

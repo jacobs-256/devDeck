@@ -35,6 +35,11 @@ pub struct AppInfo {
 }
 
 #[tauri::command]
+pub fn app_relaunch(app: AppHandle) {
+    app.restart();
+}
+
+#[tauri::command]
 pub fn app_info(app: AppHandle, state: State<'_, AppState>) -> AppInfo {
     let package = app.package_info();
     AppInfo {

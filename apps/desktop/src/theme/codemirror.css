@@ -1,0 +1,65 @@
+/* Layout for CodeMirror when its injected theme is blocked (Tauri style nonce).
+   Line numbers must sit beside the text, and the contenteditable must not
+   draw the native blue focus ring. */
+.cm-editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.cm-scroller {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  height: 100%;
+  overflow: auto;
+  font-family: var(--font-family-mono);
+  line-height: var(--line-height-base);
+}
+
+.cm-gutters {
+  display: flex;
+  flex-shrink: 0;
+  align-self: stretch;
+  background: transparent;
+  color: var(--text-quaternary);
+  border: none;
+}
+
+.cm-gutter {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-shrink: 0;
+}
+
+.cm-gutterElement {
+  padding: 0 3px 0 5px;
+}
+
+.cm-lineNumbers .cm-gutterElement {
+  min-width: 20px;
+  text-align: right;
+  padding: 0 8px 0 4px;
+}
+
+.cm-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 100%;
+  padding: 4px 0;
+  white-space: pre;
+  caret-color: var(--text-primary);
+  outline: none;
+}
+
+.cm-content:focus,
+.cm-editor.cm-focused {
+  outline: none;
+}
+
+.cm-line {
+  padding: 0 2px 0 6px;
+}

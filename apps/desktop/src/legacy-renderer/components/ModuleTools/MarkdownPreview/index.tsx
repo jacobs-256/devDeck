@@ -13,6 +13,7 @@ import ResponsiveActions from '../../ResponsiveActions';
 import { useI18n, getModuleLocale } from '../../../i18n';
 import { useTheme } from '../../../theme';
 import { ToolSection } from '@@components';
+import { codemirrorCspNonce } from '../../../codemirror/cspNonce';
 import {
   VscChevronUp,
   VscFolderOpened,
@@ -116,6 +117,7 @@ export default function MarkdownPreview() {
     const state = EditorState.create({
       doc: input,
       extensions: [
+        codemirrorCspNonce(),
         lineNumbers(),
         history(),
         bracketMatching(),

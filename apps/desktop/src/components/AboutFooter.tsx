@@ -70,6 +70,7 @@ export function AboutFooter({ name, version }: { name?: string; version?: string
         }
       });
       setUpdate(null);
+      setProgress(null);
       setPhase('ready');
       setMessage(t('update.ready'));
     } catch (error) {
@@ -82,6 +83,16 @@ export function AboutFooter({ name, version }: { name?: string; version?: string
     progress && progress.total > 0
       ? Math.min(100, Math.round((progress.downloaded / progress.total) * 100))
       : null;
+
+  const onRestart = async () => {
+    setMessage(t('update.restarting'));
+    try {
+      await invoke('app_relaunch');
+    } catch (error) {
+      setPhase('error');
+      setMessage(error instanceof Error ? error.message : String(error));
+    }
+  };
 
   const status =
     phase === 'idle' ? (version ? t('about.currentVersion', { version: `v${version}` }) : '') : message;
@@ -113,6 +124,11 @@ export function AboutFooter({ name, version }: { name?: string; version?: string
       </div>
 
       <div className={styles.actions}>
+        {phase === 'ready' ? (
+          <button type="button" className={styles.primary} onClick={() => void onRestart()}>
+            {t('update.restart')}
+          </button>
+        ) : null}
         <button
           type="button"
           className={styles.action}

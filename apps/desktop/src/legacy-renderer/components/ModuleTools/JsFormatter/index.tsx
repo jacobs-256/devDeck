@@ -22,6 +22,7 @@ import {
   VscWand,
 } from 'react-icons/vsc';
 import { ToolSection } from '@@components';
+import { codemirrorCspNonce } from '../../../codemirror/cspNonce';
 
 const DEFAULT_JS = `function greet(name) {
   const message = "Hello, " + name + "!";
@@ -90,6 +91,7 @@ export default function JsFormatter() {
     const state = EditorState.create({
       doc: input,
       extensions: [
+        codemirrorCspNonce(),
         lineNumbers(),
         history(),
         bracketMatching(),
@@ -145,6 +147,7 @@ export default function JsFormatter() {
     const state = EditorState.create({
       doc: output,
       extensions: [
+        codemirrorCspNonce(),
         lineNumbers(),
         bracketMatching(),
         javascript(),
