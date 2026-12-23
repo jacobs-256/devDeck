@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { check, type DownloadEvent, type Update } from '@tauri-apps/plugin-updater';
-import { VscBug, VscGithub, VscRefresh } from 'react-icons/vsc';
+import { VscBug, VscDebugRestart, VscGithub, VscRefresh } from 'react-icons/vsc';
 import brandMark from '../assets/brand-mark.svg';
 import { useI18n } from '../i18n';
 import styles from './AboutFooter.module.css';
@@ -124,11 +124,6 @@ export function AboutFooter({ name, version }: { name?: string; version?: string
       </div>
 
       <div className={styles.actions}>
-        {phase === 'ready' ? (
-          <button type="button" className={styles.primary} onClick={() => void onRestart()}>
-            {t('update.restart')}
-          </button>
-        ) : null}
         <button
           type="button"
           className={styles.action}
@@ -151,6 +146,12 @@ export function AboutFooter({ name, version }: { name?: string; version?: string
           <VscGithub />
           {t('about.github')}
         </button>
+        {phase === 'ready' ? (
+          <button type="button" className={styles.primary} onClick={() => void onRestart()}>
+            <VscDebugRestart />
+            {t('update.restart')}
+          </button>
+        ) : null}
       </div>
     </footer>
   );

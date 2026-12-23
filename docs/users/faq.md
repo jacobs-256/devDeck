@@ -32,15 +32,20 @@ The package did not match its registry entry. Possible causes:
 
 - the author republished a ZIP without updating `sha256`;
 - the registry is stale (click **Refresh**);
-- a source with a pinned public key served an unsigned or tampered package.
+- a source with a pinned public key served an unsigned or tampered package;
+- the official source was saved by an older build without its public key.
+  Restart the app so it can pin the embedded key.
 
-Ask the registry author to regenerate and re-sign the release.
+Ask the registry author to regenerate and re-sign the release. Custom registries
+without a key still only check the SHA-256 digest when the package itself is
+unsigned. A signed package requires the source's public key.
 
 ### How do I verify a registry is signed?
 
 Open **Settings → Registries → Trust options**, paste the registry's Ed25519
 public key, and enable **Reject this registry unless its signature verifies**.
-Without a key, packages are still checked against their SHA-256 digest.
+The official registry is pinned automatically. A custom source without a key
+still checks SHA-256, but a signed package is rejected until that key is set.
 
 ### Where do plugins run?
 

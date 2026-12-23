@@ -5,6 +5,16 @@ All notable changes to DevDeck are documented here. The format follows
 
 ## Unreleased
 
+## 3.1.3 — 2026-12-23
+
+### Fixed
+
+- Marketplace installs from the official registry no longer fail with
+  `signature_invalid` ("package is signed but the registry source has no public
+  key"). The built-in source is pinned to the published Ed25519 public key and
+  requires signatures; an existing source that was added without a key is
+  updated on the next launch.
+
 ## 3.1.1 — 2026-12-10
 
 ### Fixed

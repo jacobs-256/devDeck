@@ -13,8 +13,12 @@ import type {
   ThemeSetting,
 } from './types';
 
-export const DEFAULT_REGISTRY_URL =
-  'https://github.com/jacobs-256/devDeck/releases/download/marketplace/registry.json';
+export {
+  DEFAULT_REGISTRY_URL,
+  LEGACY_OFFICIAL_REGISTRY_URLS,
+  OFFICIAL_REGISTRY_NAME,
+  OFFICIAL_REGISTRY_PUBLIC_KEY,
+} from './official-registry';
 
 export function appInfo(): Promise<AppInfo> {
   return invoke<AppInfo>('app_info');

@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { VscExtensions, VscGear, VscHome, VscLayout, VscTools } from 'react-icons/vsc';
 import { listen } from '@tauri-apps/api/event';
 import {
-  DEFAULT_REGISTRY_URL,
   addSource,
   appInfo,
   removeSource,
@@ -12,6 +11,12 @@ import {
   setTextSize,
   setTheme,
 } from './api';
+import {
+  DEFAULT_REGISTRY_URL,
+  OFFICIAL_REGISTRY_NAME,
+  OFFICIAL_REGISTRY_PUBLIC_KEY,
+  planOfficialRegistry,
+} from './official-registry';
 import { I18nProvider, translate, type Language, type Translate } from './i18n';
 import { I18nProvider as LegacyI18nProvider } from './legacy-renderer/i18n';
 import AppShell, { type AppShellNavItemId } from './legacy/AppShell';
@@ -98,25 +103,24 @@ export default function App() {
       .catch(() => undefined);
   }, []);
 
-  // Ensure the official registry is present on every launch. Older builds set
-  // a one-shot flag even when the registry URL had moved, leaving the release
-  // UI with no way to add it back (release builds hide custom registries).
+  // Ensure the official registry is present on every launch, with the embedded
+  // Ed25519 key. Older builds added the URL without a public key, so signed
+  // packages failed with signature_invalid. Release builds hide custom
+  // registries, so this is also the only way to repair a moved URL.
   useEffect(() => {
     void (async () => {
       try {
         const sources = await listSources();
-        const legacyOfficialUrls = [
-          'https://github.com/XthingsJacobs/devToolBox/releases/download/marketplace/registry.json',
-          'https://github.com/jacobs-256/devToolBox/releases/download/marketplace/registry.json',
-          'https://github.com/XthingsJacobs/devDeck/releases/download/marketplace/registry.json',
-        ];
-        for (const source of sources) {
-          if (legacyOfficialUrls.includes(source.url) && source.url !== DEFAULT_REGISTRY_URL) {
-            await removeSource(source.id);
-          }
+        const plan = planOfficialRegistry(sources);
+        for (const id of plan.removeIds) {
+          await removeSource(id);
         }
-        if (!sources.some((source) => source.url === DEFAULT_REGISTRY_URL)) {
-          await addSource(DEFAULT_REGISTRY_URL, { name: 'DevDeck Marketplace' });
+        if (plan.upsert) {
+          await addSource(DEFAULT_REGISTRY_URL, {
+            name: OFFICIAL_REGISTRY_NAME,
+            publicKey: OFFICIAL_REGISTRY_PUBLIC_KEY,
+            requireSignature: true,
+          });
         }
         window.localStorage.removeItem('devdeck.defaultRegistrySeeded');
         window.dispatchEvent(new Event('devdeck:registry-updated'));

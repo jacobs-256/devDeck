@@ -52,7 +52,8 @@ DevDeck ships with the official GitHub registry as the default source:
 https://github.com/jacobs-256/devDeck/releases/download/marketplace/registry.json
 ```
 
-It is added once on first launch. Use **Refresh** to reload the catalog.
+It is added on launch and pinned to the app's embedded Ed25519 public key, with
+signatures required. Use **Refresh** to reload the catalog.
 
 Release builds use this official registry only. **Development builds** additionally
 show the registry input, **Add registry**, and **Trust options** for local
@@ -82,7 +83,7 @@ Plugin data is stored in the app data directory and survives updates.
   options described above.
 - **Updates** — check for a new DevDeck release. Updates are downloaded from
   GitHub Releases and verified with the update signing key.
-- **About** — version, platform, and data directory. The current release is 3.1.2.
+- **About** — version, platform, and data directory. The current release is 3.1.3.
 - **Window close** — ask each time, minimize to the tray, or quit. After
   minimizing, click the Dock icon (macOS) or the tray icon to show the window
   again. `Cmd+Q` still quits.
