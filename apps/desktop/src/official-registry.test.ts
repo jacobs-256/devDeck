@@ -48,9 +48,13 @@ describe('official registry trust root', () => {
   });
 
   it('drops legacy official URLs and still pins the current registry', () => {
+    const [toolboxUrl, , devdeckUrl] = LEGACY_OFFICIAL_REGISTRY_URLS;
+    if (toolboxUrl === undefined || devdeckUrl === undefined) {
+      throw new Error('expected legacy official registry URLs');
+    }
     const plan = planOfficialRegistry([
-      { id: 'old-toolbox', url: LEGACY_OFFICIAL_REGISTRY_URLS[0] },
-      { id: 'old-devdeck', url: LEGACY_OFFICIAL_REGISTRY_URLS[2] },
+      { id: 'old-toolbox', url: toolboxUrl },
+      { id: 'old-devdeck', url: devdeckUrl },
     ]);
     expect(plan.removeIds).toEqual(['old-toolbox', 'old-devdeck']);
     expect(plan.upsert).toBe(true);
